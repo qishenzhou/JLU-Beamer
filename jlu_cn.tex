@@ -14,6 +14,17 @@
 
 \newcommand{\slidenomenclature}{页}
 
+% 重写页眉模板，替换为吉林大学交通学院元素
+\setbeamertemplate{headline}{%
+    \vspace{0.15cm}
+    \begin{tabularx}{\paperwidth}[t]{lXr}
+        \hspace{0.3cm}\textcolor{beamer@blendedblue}{\textbf{\normalsize 吉林大学}} &
+        & \textcolor{beamer@blendedblue}{\textbf{\normalsize 交通学院}}\hspace{0.3cm}
+    \end{tabularx}
+    \parbox{\paperwidth}{\vspace{0.7mm}%
+    \textcolor{beamer@blendedblue}{\line(1,0){364}}}
+}
+
 
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{times}

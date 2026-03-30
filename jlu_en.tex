@@ -11,6 +11,16 @@
 
 \newcommand{\slidenomenclature}{Slide}
 
+% Override headline template with Jilin University branding
+\setbeamertemplate{headline}{%
+    \vspace{0.15cm}
+    \begin{tabularx}{\paperwidth}[t]{lXr}
+        \hspace{0.3cm}\textcolor{beamer@blendedblue}{\textbf{\normalsize Jilin University}} &
+        & \textcolor{beamer@blendedblue}{\textbf{\normalsize School of Transportation}}\hspace{0.3cm}
+    \end{tabularx}
+    \parbox{\paperwidth}{\vspace{0.7mm}%
+    \textcolor{beamer@blendedblue}{\line(1,0){364}}}
+}
 
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsfonts}
