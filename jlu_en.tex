@@ -10,20 +10,20 @@
 }
 
 \newcommand{\slidenomenclature}{Slide}
-\newcommand{\jluheaderlineone}{\MakeUppercase{School of Transportation}}
-\newcommand{\jluheaderlinetwo}{\MakeUppercase{Jilin University}}
 
-% Headline aligned with the original TUM layout: text block left, logo right
-\setbeamertemplate{headline}{%
-   \vspace{0.25cm}% matches TUM vertical rhythm
-   \begin{tabularx}{\paperwidth}[t]{@{}lXr@{}}
-      \parbox[b]{0.68\paperwidth}{%
-         {\color{jlucolor-outline}\bfseries\small \jluheaderlineone}\\[-0.25ex]
-         {\color{jlucolor-outline}\scriptsize \jluheaderlinetwo}}
-      & &
-      \hspace{0.2cm}\includegraphics[height=0.9cm]{jlu_logo}
-   \end{tabularx}
-   \parbox{\paperwidth}{\vspace{0.6mm}\color{jlucolor-primary}\rule{\paperwidth}{0.4pt}}
+% Remove default headline; logo is embedded in frametitle instead
+\setbeamertemplate{headline}{}
+
+% Frametitle: title left, JLU logo right, separator line below
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.95cm,dp=0.2cm,leftskip=0.4cm,rightskip=0.3cm]{frametitle}%
+    \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle%
+    \hfill
+    \raisebox{-0.18cm}{\includegraphics[height=0.72cm]{jlu_logo}}\hspace{0.1cm}%
+  \end{beamercolorbox}%
+  \nointerlineskip
+  {\color{jlucolor-primary}\rule{\paperwidth}{0.4pt}}%
 }
 
 \usepackage[utf8]{inputenc}
