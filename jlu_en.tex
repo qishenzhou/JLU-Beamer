@@ -14,17 +14,25 @@
 % Remove default headline; logo is embedded in frametitle instead
 \setbeamertemplate{headline}{}
 
-% Frametitle: title left, JLU logo right, separator line below
+% Frametitle: title left + logo right, with full-width separator line
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
-  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.4cm,rightskip=0.3cm]{frametitle}%
-    \vspace{0.18cm}%
-    \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle%
-    \hfill\includegraphics[height=0.60cm]{jlu_logo.png}\hspace{0.1cm}%
-    \vspace{0.12cm}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.92cm,dp=0cm,leftskip=0pt,rightskip=0pt]{frametitle}%
+    \hspace*{0.42cm}%
+    \begin{minipage}[c][0.92cm][c]{\dimexpr\paperwidth-1.75cm\relax}
+      \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\strut\insertframetitle
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c][0.92cm][c]{1.15cm}
+      \centering
+      \includegraphics[height=0.52cm]{jlu_logo.png}
+    \end{minipage}%
+    \hspace*{0.18cm}%
   \end{beamercolorbox}%
   \nointerlineskip
-  {\color{jlucolor-primary}\rule{\paperwidth}{0.4pt}}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.65pt,dp=0pt,leftskip=0pt,rightskip=0pt]{frametitle}%
+    \color{jlucolor-primary}\rule{\paperwidth}{0.65pt}%
+  \end{beamercolorbox}%
 }
 
 \usepackage[utf8]{inputenc}
