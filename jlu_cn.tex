@@ -9,20 +9,27 @@
   \setbeamercovered{transparent}
 }
 
-\usepackage[utf8]{inputenc}
+\usepackage{iftex}
+\ifPDFTeX
+   \PackageError{jlu_cn}{请使用 XeLaTeX 进行编译}{请改用命令 `xelatex jlu_cn.tex` 或配置 latexmk 使用 XeLaTeX}
+\fi
 \usepackage{ctex}
 
 \newcommand{\slidenomenclature}{页}
+\newcommand{\jluheaderlineoneCN}{吉林大学交通学院}
+\newcommand{\jluheaderlinetwoCN}{Jilin University}
 
-% 重写页眉模板，替换为吉林大学交通学院元素
+% 页眉布局与 TUM 模板一致：左侧文字信息，右侧校徽
 \setbeamertemplate{headline}{%
-    \vspace{0.15cm}
-    \begin{tabularx}{\paperwidth}[t]{lXr}
-        \hspace{0.2cm}\includegraphics[height=0.8cm]{jlu_logo} &
-        & \textcolor{beamer@blendedblue}{\textbf{\normalsize 吉林大学交通学院}}\hspace{0.3cm}
-    \end{tabularx}
-    \parbox{\paperwidth}{\vspace{0.7mm}%
-    \textcolor{beamer@blendedblue}{\line(1,0){364}}}
+   \vspace{0.25cm}
+   \begin{tabularx}{\paperwidth}[t]{@{}lXr@{}}
+      \parbox[b]{0.68\paperwidth}{%
+         {\color{jlucolor-outline}\bfseries\small \jluheaderlineoneCN}\\[-0.25ex]
+         {\color{jlucolor-outline}\scriptsize \jluheaderlinetwoCN}}
+      & &
+      \hspace{0.2cm}\includegraphics[height=0.9cm]{jlu_logo}
+   \end{tabularx}
+   \parbox{\paperwidth}{\vspace{0.6mm}\color{jlucolor-primary}\rule{\paperwidth}{0.4pt}}
 }
 
 
@@ -199,18 +206,18 @@
 \section{颜色}
 \begin{frame}
    \frametitle{主题颜色一览}
-   \tiny{蓝色 sRGB 100\%：0-101-189} \\
-   \colorbox{tumcolor-blue}{}{}  \\
-   \vspace{0.5cm}
-   \tiny{绿色 sRGB 100\%：162-173-0} \\
-   \colorbox{tumcolor-green}{}{} \\
-   \vspace{0.5cm}
-   \tiny{浅灰色 sRGB 100\%：218-215-203} \\
-   \colorbox{tumcolor-lightgrey}{}{} \\
-   \vspace{0.5cm}
-   \tiny{橙色 sRGB 100\%：227-114-34} \\
-   \colorbox{tumcolor-orange}{}{} \\
-   \vspace{0.5cm}
+   \tiny{主色（RGB：10,54,192）} \\
+   \colorbox{jlucolor-primary}{\rule{4cm}{0.55cm}} \\
+   \vspace{0.4cm}
+   \tiny{辅色（RGB：63,113,254）} \\
+   \colorbox{jlucolor-secondary}{\rule{4cm}{0.55cm}} \\
+   \vspace{0.4cm}
+   \tiny{深蓝（RGB：4,18,63）} \\
+   \colorbox{jlucolor-ink}{\rule{4cm}{0.55cm}} \\
+   \vspace{0.4cm}
+   \tiny{雾灰（RGB：232,236,252）} \\
+   \colorbox{jlucolor-mist}{\rule{4cm}{0.55cm}} \\
+   \vspace{0.4cm}
 \end{frame}
 
 

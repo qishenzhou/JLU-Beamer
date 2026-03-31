@@ -10,16 +10,20 @@
 }
 
 \newcommand{\slidenomenclature}{Slide}
+\newcommand{\jluheaderlineone}{\MakeUppercase{School of Transportation}}
+\newcommand{\jluheaderlinetwo}{\MakeUppercase{Jilin University}}
 
-% Override headline template with Jilin University branding
+% Headline aligned with the original TUM layout: text block left, logo right
 \setbeamertemplate{headline}{%
-    \vspace{0.15cm}
-    \begin{tabularx}{\paperwidth}[t]{lXr}
-        \hspace{0.2cm}\includegraphics[height=0.8cm]{jlu_logo} &
-        & \textcolor{beamer@blendedblue}{\textbf{\normalsize School of Transportation, Jilin University}}\hspace{0.3cm}
-    \end{tabularx}
-    \parbox{\paperwidth}{\vspace{0.7mm}%
-    \textcolor{beamer@blendedblue}{\line(1,0){364}}}
+   \vspace{0.25cm}% matches TUM vertical rhythm
+   \begin{tabularx}{\paperwidth}[t]{@{}lXr@{}}
+      \parbox[b]{0.68\paperwidth}{%
+         {\color{jlucolor-outline}\bfseries\small \jluheaderlineone}\\[-0.25ex]
+         {\color{jlucolor-outline}\scriptsize \jluheaderlinetwo}}
+      & &
+      \hspace{0.2cm}\includegraphics[height=0.9cm]{jlu_logo}
+   \end{tabularx}
+   \parbox{\paperwidth}{\vspace{0.6mm}\color{jlucolor-primary}\rule{\paperwidth}{0.4pt}}
 }
 
 \usepackage[utf8]{inputenc}
@@ -198,18 +202,18 @@
 \section{Colors}
 \begin{frame}
    \frametitle{An Overview of the Theme Colors}
-   \tiny{Color blue sRGB 100\%: 0-101-189} \\
-   \colorbox{tumcolor-blue}{}{}  \\
-   \vspace{0.5cm}
-   \tiny{Color green sRGB 100\%: 162-173-0} \\
-   \colorbox{tumcolor-green}{}{} \\
-   \vspace{0.5cm}
-   \tiny{Color light grey sRGB 100\%: 218-215-203} \\
-   \colorbox{tumcolor-lightgrey}{}{} \\
-   \vspace{0.5cm}
-   \tiny{Color orange sRGB 100\%: 227-114-34} \\
-   \colorbox{tumcolor-orange}{}{} \\
-   \vspace{0.5cm}
+   \tiny{Primary Blue RGB: 10-54-192} \\
+   \colorbox{jlucolor-primary}{\rule{4cm}{0.55cm}} \\
+   \vspace{0.4cm}
+   \tiny{Secondary Blue RGB: 63-113-254} \\
+   \colorbox{jlucolor-secondary}{\rule{4cm}{0.55cm}} \\
+   \vspace{0.4cm}
+   \tiny{Deep Ink RGB: 4-18-63} \\
+   \colorbox{jlucolor-ink}{\rule{4cm}{0.55cm}} \\
+   \vspace{0.4cm}
+   \tiny{Mist Grey RGB: 232-236-252} \\
+   \colorbox{jlucolor-mist}{\rule{4cm}{0.55cm}} \\
+   \vspace{0.4cm}
 \end{frame}
 
 

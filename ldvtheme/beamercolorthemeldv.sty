@@ -2,22 +2,32 @@
 
 \mode<presentation>
 
-% Color of title
-\definecolor{beamer@blendedblue}{rgb}{0,0.396,0.7412} % use structure theme to change
-% Color of the symbols in enumerations
-\definecolor{beamer@headline}{rgb}{0.6353,0.6784,0}
-% Colors of author and institute
-\definecolor{beamer@ldv}{rgb}{0.36863,0.59216,0.0} 
-% TUM colors:
-\definecolor{tumcolor-blue}{rgb}{0,0.396,0.7412}
-\definecolor{tumcolor-green}{rgb}{0.6353,0.6784,0}
-\definecolor{tumcolor-lightgrey}{rgb}{0.8549,0.8431,0.7961}
-\definecolor{tumcolor-orange}{rgb}{0.8902,0.4471,0.1333}
+% JLU-inspired core palette (anchored to logo blue #0A36C0)
+\definecolor{jlucolor-primary}{rgb}{0.039,0.212,0.753} % RGB (10, 54, 192)
+\definecolor{jlucolor-secondary}{rgb}{0.247,0.443,0.996} % RGB (63, 113, 254)
+\definecolor{jlucolor-ink}{rgb}{0.016,0.071,0.247} % RGB (4, 18, 63)
+\definecolor{jlucolor-mist}{rgb}{0.909,0.925,0.988} % RGB (232, 236, 252)
+\definecolor{jlucolor-cloud}{rgb}{0.749,0.780,0.949} % RGB (191, 199, 242)
+
+% Convenience aliases for user content
+\colorlet{jlucolor-accent}{jlucolor-secondary!70!jlucolor-primary}
+\colorlet{jlucolor-outline}{jlucolor-ink}
+
+% Backward-compatible aliases for legacy content
+\colorlet{tumcolor-blue}{jlucolor-primary}
+\colorlet{tumcolor-green}{jlucolor-secondary}
+\colorlet{tumcolor-lightgrey}{jlucolor-cloud}
+\colorlet{tumcolor-orange}{jlucolor-secondary!60!white}
+
+% Map legacy beamer hooks to the refreshed palette
+\definecolor{beamer@blendedblue}{rgb}{0.0,0.3216,0.6078}
+\definecolor{beamer@headline}{rgb}{0.1412,0.4824,0.7490}
+\definecolor{beamer@ldv}{rgb}{0.0,0.1686,0.3569} 
 
 
-\setbeamercolor{normal text}{fg=black,bg=white}
-\setbeamercolor{alerted text}{fg=red}
-\setbeamercolor{example text}{fg=green!50!black}
+\setbeamercolor{normal text}{fg=jlucolor-ink,bg=white}
+\setbeamercolor{alerted text}{fg=jlucolor-secondary!90!jlucolor-primary}
+\setbeamercolor{example text}{fg=jlucolor-outline!85!black}
 
 \setbeamercolor{structure}{fg=beamer@blendedblue}
 \setbeamercolor{structure1}{fg=beamer@headline}
@@ -26,17 +36,16 @@
 \setbeamercolor{background canvas}{parent=normal text}
 \setbeamercolor{background}{parent=background canvas}
 
-\setbeamercolor{palette primary}{use=structure,fg=structure.fg}
-\setbeamercolor{palette secondary}{use=structure,fg=structure.fg!75!black}
-\setbeamercolor{palette tertiary}{use=structure,fg=structure.fg!50!black}
-\setbeamercolor{palette tertiary}{use=structure,fg=structure.fg!50!black}
-\setbeamercolor{palette quaternary}{fg=black}
-\setbeamercolor{palette ldv}{use=structure2,fg=structure2.fg}
+\setbeamercolor{palette primary}{fg=white,bg=jlucolor-primary}
+\setbeamercolor{palette secondary}{fg=white,bg=jlucolor-secondary}
+\setbeamercolor{palette tertiary}{fg=white,bg=jlucolor-ink}
+\setbeamercolor{palette quaternary}{fg=jlucolor-ink,bg=jlucolor-mist}
+\setbeamercolor{palette ldv}{fg=white,bg=jlucolor-accent}
 
-\setbeamercolor{palette sidebar primary}{use=normal text,fg=normal text.fg}
-\setbeamercolor{palette sidebar secondary}{use=structure,fg=structure.fg}
-\setbeamercolor{palette sidebar tertiary}{use=normal text,fg=normal text.fg}
-\setbeamercolor{palette sidebar quaternary}{use=structure,fg=structure.fg}
+\setbeamercolor{palette sidebar primary}{fg=jlucolor-ink,bg=jlucolor-mist}
+\setbeamercolor{palette sidebar secondary}{fg=white,bg=jlucolor-primary}
+\setbeamercolor{palette sidebar tertiary}{fg=jlucolor-ink,bg=white}
+\setbeamercolor{palette sidebar quaternary}{fg=white,bg=jlucolor-secondary}
 
 \setbeamercolor{math text}{}
 \setbeamercolor{math text inlined}{parent=math text}
@@ -49,21 +58,21 @@
 \setbeamercolor{titlelike}{parent=structure}
 
 \setbeamercolor{title}{parent=titlelike}
-\setbeamercolor{title in head/foot}{parent=palette pagenumber}
+\setbeamercolor{title in head/foot}{fg=white,bg=jlucolor-primary}
 \setbeamercolor{title in sidebar}{parent=palette sidebar quaternary}
 
 \setbeamercolor{subtitle}{parent=title}
 
 \setbeamercolor{author}{}
-\setbeamercolor{author in head/foot}{parent=palette primary}
+\setbeamercolor{author in head/foot}{fg=white,bg=jlucolor-secondary}
 \setbeamercolor{author in sidebar}{use=palette sidebar tertiary,fg=palette sidebar tertiary.fg}
 
 \setbeamercolor{institute}{}
-\setbeamercolor{institute in head/foot}{parent=palette primary}
+\setbeamercolor{institute in head/foot}{fg=white,bg=jlucolor-primary}
 \setbeamercolor{institute in sidebar}{use=palette sidebar tertiary,fg=palette sidebar tertiary.fg}
 
 \setbeamercolor{date}{}
-\setbeamercolor{date in head/foot}{parent=palette date}
+\setbeamercolor{date in head/foot}{fg=jlucolor-ink,bg=jlucolor-mist}
 \setbeamercolor{date in sidebar}{use=palette sidebar tertiary,fg=palette sidebar tertiary.fg}
 
 \setbeamercolor{titlegraphic}{}
@@ -71,25 +80,25 @@
 \setbeamercolor{part name}{}
 \setbeamercolor{part title}{parent=titlelike}
 
-\setbeamercolor{section in toc}{fg=black}
+\setbeamercolor{section in toc}{fg=jlucolor-ink}
 %\setbeamercolor{section in toc}{parent=structure}
 \setbeamercolor{section in toc shaded}{parent=section in toc}
-\setbeamercolor{section in head/foot}{parent=palette tertiary}
-\setbeamercolor{section in sidebar}{parent=palette sidebar secondary}
+\setbeamercolor{section in head/foot}{fg=white,bg=jlucolor-ink}
+\setbeamercolor{section in sidebar}{fg=white,bg=jlucolor-primary}
 \setbeamercolor{section in sidebar shaded}{use=section in sidebar,fg=section in sidebar.fg!40!bg}
 \setbeamercolor{section number projected}{parent=item projected}
 
 \setbeamercolor{subsection in toc}{}
 \setbeamercolor{subsection in toc shaded}{parent=subsection in toc}
-\setbeamercolor{subsection in head/foot}{parent=palette secondary}
-\setbeamercolor{subsection in sidebar}{parent=palette sidebar primary}
+\setbeamercolor{subsection in head/foot}{fg=white,bg=jlucolor-secondary}
+\setbeamercolor{subsection in sidebar}{fg=jlucolor-ink,bg=jlucolor-mist}
 \setbeamercolor{subsection in sidebar shaded}{use=subsection in sidebar,fg=subsection in sidebar.fg!40!bg}
 \setbeamercolor{subsection number projected}{parent={subitem projected}}
 
 \setbeamercolor{subsubsection in toc}{parent=subsection in toc}
 \setbeamercolor{subsubsection in toc shaded}{parent=subsubsection in toc}
-\setbeamercolor{subsubsection in head/foot}{parent=subsection in head/foot}
-\setbeamercolor{subsubsection in sidebar}{parent=subsection in sidebar}
+\setbeamercolor{subsubsection in head/foot}{fg=white,bg=jlucolor-accent}
+\setbeamercolor{subsubsection in sidebar}{fg=jlucolor-ink,bg=white}
 \setbeamercolor{subsubsection in sidebar shaded}{parent=subsection in sidebar shaded}
 \setbeamercolor{subsubsection number projected}{parent=subsubitem projected}
 
@@ -100,28 +109,28 @@
 \setbeamercolor{sidebar left}{parent=sidebar}
 \setbeamercolor{sidebar right}{parent=sidebar}
 
-\setbeamercolor{logo}{parent=palette secondary}
+\setbeamercolor{logo}{fg=jlucolor-primary,bg=white}
 
-\setbeamercolor{frametitle}{parent=titlelike}
-\setbeamercolor{framesubtitle}{parent=frametitle}
+\setbeamercolor{frametitle}{fg=jlucolor-ink,bg=jlucolor-mist}
+\setbeamercolor{framesubtitle}{fg=jlucolor-secondary,bg=jlucolor-mist}
 
 \setbeamercolor{frametitle right}{parent=frametitle}
 
 \setbeamercolor{caption}{}
 \setbeamercolor{caption name}{parent=structure}
 
-\setbeamercolor{button}{use=local structure,bg=local structure.fg!50!bg,fg=white}
-\setbeamercolor{button border}{use=button,fg=button.bg}
+\setbeamercolor{button}{fg=white,bg=jlucolor-secondary}
+\setbeamercolor{button border}{fg=jlucolor-secondary}
 \setbeamercolor{navigation symbols}{use=structure,fg=structure.fg!40!bg}
 \setbeamercolor{navigation symbols dimmed}{use=structure,fg=structure.fg!20!bg}
 \setbeamercolor{mini frame}{parent=section in head/foot}
 
-\setbeamercolor{block body}{bg=tumcolor-lightgrey!55!white,fg=black}
-\setbeamercolor{block body alerted}{bg=tumcolor-orange!55!white,fg=black}
-\setbeamercolor{block body example}{bg=tumcolor-green!55!white,fg=black}
-\setbeamercolor{block title}{bg=tumcolor-lightgrey,fg=black}
-\setbeamercolor{block title alerted}{bg=tumcolor-orange,fg=black}
-\setbeamercolor{block title example}{bg=tumcolor-green,fg=black}
+\setbeamercolor{block body}{bg=jlucolor-mist,fg=jlucolor-ink}
+\setbeamercolor{block body alerted}{bg=jlucolor-cloud,fg=jlucolor-ink}
+\setbeamercolor{block body example}{bg=jlucolor-mist!80!white,fg=jlucolor-ink}
+\setbeamercolor{block title}{bg=jlucolor-primary,fg=white}
+\setbeamercolor{block title alerted}{bg=jlucolor-secondary,fg=white}
+\setbeamercolor{block title example}{bg=jlucolor-accent,fg=white}
 
 \setbeamercolor{item}{parent=local structure}
 \setbeamercolor{subitem}{parent=item}
