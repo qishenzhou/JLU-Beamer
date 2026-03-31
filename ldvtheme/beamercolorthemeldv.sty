@@ -2,8 +2,8 @@
 
 \mode<presentation>
 
-% JLU-inspired core palette (anchored to logo blue #0A36C0)
-\definecolor{jlucolor-primary}{rgb}{0.039,0.212,0.753} % RGB (10, 54, 192)
+% JLU-inspired core palette (anchored to logo blue #0A37BF)
+\definecolor{jlucolor-primary}{rgb}{0.039,0.216,0.749} % RGB (10, 55, 191) = #0A37BF
 \definecolor{jlucolor-secondary}{rgb}{0.247,0.443,0.996} % RGB (63, 113, 254)
 \definecolor{jlucolor-ink}{rgb}{0.016,0.071,0.247} % RGB (4, 18, 63)
 \definecolor{jlucolor-mist}{rgb}{0.909,0.925,0.988} % RGB (232, 236, 252)
@@ -19,10 +19,10 @@
 \colorlet{tumcolor-lightgrey}{jlucolor-cloud}
 \colorlet{tumcolor-orange}{jlucolor-secondary!60!white}
 
-% Map legacy beamer hooks to the refreshed palette
-\definecolor{beamer@blendedblue}{rgb}{0.0,0.3216,0.6078}
-\definecolor{beamer@headline}{rgb}{0.1412,0.4824,0.7490}
-\definecolor{beamer@ldv}{rgb}{0.0,0.1686,0.3569} 
+% Map legacy beamer hooks to the JLU palette
+\definecolor{beamer@blendedblue}{rgb}{0.039,0.216,0.749}  % = jlucolor-primary #0A37BF
+\definecolor{beamer@headline}{rgb}{0.039,0.216,0.749}      % = jlucolor-primary
+\definecolor{beamer@ldv}{rgb}{0.016,0.071,0.247}           % = jlucolor-ink
 
 
 \setbeamercolor{normal text}{fg=jlucolor-ink,bg=white}
@@ -111,7 +111,7 @@
 
 \setbeamercolor{logo}{fg=jlucolor-primary,bg=white}
 
-\setbeamercolor{frametitle}{fg=jlucolor-ink,bg=jlucolor-mist}
+\setbeamercolor{frametitle}{fg=jlucolor-primary,bg=white}
 \setbeamercolor{framesubtitle}{fg=jlucolor-secondary,bg=jlucolor-mist}
 
 \setbeamercolor{frametitle right}{parent=frametitle}

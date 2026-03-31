@@ -17,10 +17,11 @@
 % Frametitle: title left, JLU logo right, separator line below
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
-  \begin{beamercolorbox}[wd=\paperwidth,ht=0.95cm,dp=0.2cm,leftskip=0.4cm,rightskip=0.3cm]{frametitle}%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.4cm,rightskip=0.3cm]{frametitle}%
+    \vspace{0.18cm}%
     \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle%
-    \hfill
-    \raisebox{-0.18cm}{\includegraphics[height=0.72cm]{jlu_logo.png}}\hspace{0.1cm}%
+    \hfill\includegraphics[height=0.60cm]{jlu_logo.png}\hspace{0.1cm}%
+    \vspace{0.12cm}%
   \end{beamercolorbox}%
   \nointerlineskip
   {\color{jlucolor-primary}\rule{\paperwidth}{0.4pt}}%
