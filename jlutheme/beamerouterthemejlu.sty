@@ -37,20 +37,27 @@
 \textcolor{beamer@blendedblue}{\rule{\paperwidth}{0.6pt}}}
   }
 
+% 自定义页脚分隔符：
+% 1) 竖线不用字体自带 glyph，直接画一根细线，避免某些字体把 | 画得过长、下探过深
+% 2) 斜杠也不用字体自带 glyph，改为旋转细线，避免出现“贴底”或下探过深
+\newcommand{\jlufootsep}{\nobreak\hspace{0.38em}\raisebox{0.16ex}{\rule{0.42pt}{1.32ex}}\hspace{0.38em}\nobreak}
+\newcommand{\jlufootslash}{\nobreak\hspace{0.08em}\raisebox{0.14ex}{\rotatebox{-18}{\rule{0.42pt}{1.28ex}}}\hspace{0.10em}\nobreak}
+
 \defbeamertemplate*{footline}{jlu}
   {%
     % 全宽顶部分隔线：使用 \paperwidth 自适应页面比例（4:3 / 16:9）
     \nointerlineskip
+    \vspace*{1pt}% 让页脚顶部分隔线整体上移一点
     \hbox to \paperwidth{%
       \textcolor{beamer@blendedblue}{\rule{\paperwidth}{0.6pt}}%
       \hfil
     }
-    \vspace{2pt}
-    % 固定宽度页脚文本，按顺序显示：页码 | 汇报人 | 时间
+    \vspace{0.4pt} % 分隔线与下方文本栏的垂直间距；值越大，文本越往下
+    % 固定宽度页脚文本栏（整栏宽度=\paperwidth），按顺序显示：页码 | 汇报人 | 时间
     \hbox to \paperwidth{%
-      \hspace*{0.35cm}%
-      \textcolor{beamer@blendedblue}{\slidenomenclature\ \insertframenumber/\inserttotalframenumber\ \textbar\ \leitthema\ \textbar\ \presdatum}%
-      \hfil
+      \hspace*{0.35cm}% 文本栏左内边距；值越大，整段信息越往右
+      {\usebeamerfont{footline}\textcolor{beamer@blendedblue}{\slidenomenclature\ \insertframenumber\jlufootslash\inserttotalframenumber\jlufootsep\leitthema\jlufootsep\presdatum}}% 页脚文本内容与颜色；分隔符改为可控绘制版本，避免字体字形异常
+      \hfil % 右侧弹性空白：把剩余空间吃掉，保持左对齐排版
     }%
   }
 

@@ -47,7 +47,8 @@
 \setbeamerfont{subsubsection in sidebar}{}
 
 \setbeamerfont{headline}{parent={tiny structure}}
-\setbeamerfont{footline}{parent={tiny structure}}
+% 页脚不要太小；tiny 下 / 和 | 的字形下探会显得特别明显
+\setbeamerfont{footline}{size=\scriptsize}
 
 \setbeamerfont{sidebar}{size=\Tiny,parent={tiny structure}}
 \setbeamerfont{sidebar left}{parent=sidebar}

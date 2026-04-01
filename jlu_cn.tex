@@ -6,7 +6,6 @@
 \mode<presentation>
 {
   \usetheme{jlu}
-  \setbeamercovered{transparent}
 }
 
 \usepackage{iftex}
@@ -70,20 +69,46 @@
 % Remove default headline; logo is embedded in frametitle instead
 \setbeamertemplate{headline}{}
 
-% Frametitle: title left + logo right, with full-width separator line
+% 页眉 logo 独立位置控制参数（从页眉左边界绝对定位）
+% X：从左边界起算的水平位置
+% Y：负值向下，正值向上
+\newcommand{\jluHeaderLogoX}{0.84\paperwidth}
+\newcommand{\jluHeaderLogoY}{-0.1cm}
+\newcommand{\jluHeaderLogoH}{0.64cm}
+
+% Frametitle: 标题在左、logo在右，并带满宽分隔线
+% ----------------------------------------------------------------
+% 【正文页眉高度调节看这里】
+% 1）核心高度参数（最关键）：
+%    ht=0.55cm  （基线以上高度）
+%    dp=0.15cm  （基线以下深度）
+%    -> 页眉条总高度约为 ht+dp。
+% 2）内部垂直空间：
+%    两个 minipage 的 [0.70cm] 决定标题/Logo 那一行的容纳高度。
+% 3）标题字号：
+%    \setbeamerfont{frametitle}{size=\fontsize{16}{22}}
+%    （字号变大也会让“挤”的感觉更明显，需要和 ht/dp 联调）
+% 4）Logo 配套参数：
+%    \includegraphics[height=0.60cm]{...} 与 \raisebox{0.1cm}{...}
+%    在抬高页眉后可一起微调，保持视觉居中。
+%
+% 推荐调参顺序：
+% - 先把 ht/dp 调到 0.65cm / 0.20cm
+% - 再把两个 minipage 的 0.70cm 调到 0.80cm
+% - 最后微调 logo 的 height 和 raisebox
+% ----------------------------------------------------------------
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
-  \begin{beamercolorbox}[wd=\paperwidth,ht=0.55cm,dp=0.15cm,leftskip=0pt,rightskip=0pt]{frametitle}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.65cm,dp=0.20cm,leftskip=0pt,rightskip=0pt]{frametitle}%
+    % 绝对锚点：从左边界起算，定位稳定可控
+    \rlap{%
+      \hspace*{\jluHeaderLogoX}%
+      \raisebox{\jluHeaderLogoY}{\includegraphics[height=\jluHeaderLogoH]{jlu-named.png}}%
+    }%
     \hspace*{0.42cm}%
-    \begin{minipage}[c][0.70cm][c]{\dimexpr\paperwidth-2.60cm\relax}
+    \begin{minipage}[c][0.80cm][c]{\dimexpr\paperwidth-0.84cm\relax}
       \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\strut\insertframetitle
     \end{minipage}%
-    \hfill
-    \begin{minipage}[c][0.70cm][c]{2.00cm}
-      \centering
-      \raisebox{0.1cm}{\includegraphics[height=0.60cm]{jlu-named.png}}
-    \end{minipage}%
-    \hspace*{0.18cm}%
   \end{beamercolorbox}%
   \nointerlineskip
   \begin{beamercolorbox}[wd=\paperwidth,ht=0.65pt,dp=0pt,leftskip=0pt,rightskip=0pt]{frametitle}%
@@ -253,7 +278,7 @@
 
 
 
-\begin{frame}\frametitle{带暂停的列表}
+\begin{frame}[t]\frametitle{带暂停的列表}
    \begin{itemize}
       \item \LaTeX 入门 \pause
       \item 第二个要点 \pause
@@ -277,7 +302,7 @@
 
 
 
-\begin{frame}
+\begin{frame}[t]
    \frametitle{带暂停的有序列表}
    \begin{enumerate}
       \item \LaTeX 入门 \pause

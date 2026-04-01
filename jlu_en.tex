@@ -6,7 +6,6 @@
 \mode<presentation>
 {
   \usetheme{jlu}
-  \setbeamercovered{transparent}
 }
 
 \newcommand{\slidenomenclature}{Slide}
@@ -14,20 +13,46 @@
 % Remove default headline; logo is embedded in frametitle instead
 \setbeamertemplate{headline}{}
 
+% Header logo independent position controls (absolute from left edge)
+% X: absolute horizontal position from left edge of header bar
+% Y: negative -> move down, positive -> move up
+% Example: X=0.50\paperwidth puts logo near center.
+\newcommand{\jluHeaderLogoX}{0.84\paperwidth}
+\newcommand{\jluHeaderLogoY}{-0.1cm}
+\newcommand{\jluHeaderLogoH}{0.64cm}
+
 % Frametitle: title left + logo right, with full-width separator line
+% ----------------------------------------------------------------
+% [How to make title area taller / less crowded]
+% 1) Main height (most important):
+%    ht=0.55cm  (height above baseline)
+%    dp=0.15cm  (depth below baseline)
+%    -> total visible bar height is roughly ht+dp.
+% 2) Inner vertical space:
+%    minipage [0.70cm] controls vertical room for title/logo row.
+% 3) Title font size:
+%    \setbeamerfont{frametitle}{...} (defined by theme unless overridden).
+% 4) Logo fit:
+%    \includegraphics[height=0.60cm]{...} and \raisebox{0.17cm}{...}
+%    should be tuned together after increasing header height.
+%
+% Practical suggestion:
+% - First try ht=0.65cm, dp=0.20cm
+% - Then set both minipage heights 0.80cm
+% - Finally fine-tune logo height/raisebox
+% ----------------------------------------------------------------
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
-  \begin{beamercolorbox}[wd=\paperwidth,ht=0.55cm,dp=0.15cm,leftskip=0pt,rightskip=0pt]{frametitle}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.65cm,dp=0.20cm,leftskip=0pt,rightskip=0pt]{frametitle}%
+    % Absolute logo anchor from left edge (stable and predictable)
+    \rlap{%
+      \hspace*{\jluHeaderLogoX}%
+      \raisebox{\jluHeaderLogoY}{\includegraphics[height=\jluHeaderLogoH]{jlu-named.png}}%
+    }%
     \hspace*{0.42cm}%
-    \begin{minipage}[c][0.70cm][c]{\dimexpr\paperwidth-2.60cm\relax}
+    \begin{minipage}[c][0.80cm][c]{\dimexpr\paperwidth-0.84cm\relax}
       \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\strut\insertframetitle
     \end{minipage}%
-    \hfill
-    \begin{minipage}[c][0.70cm][c]{2.00cm}
-      \centering
-      \raisebox{0.17cm}{\includegraphics[height=0.60cm]{jlu-named.png}}
-    \end{minipage}%
-    \hspace*{0.18cm}%
   \end{beamercolorbox}%
   \nointerlineskip
   \begin{beamercolorbox}[wd=\paperwidth,ht=0.65pt,dp=0pt,leftskip=0pt,rightskip=0pt]{frametitle}%
@@ -218,7 +243,7 @@
 
 
 
-\begin{frame}\frametitle{Lists with Pause}
+\begin{frame}[t]\frametitle{Lists with Pause}
    \begin{itemize}
       \item Introduction to  \LaTeX \pause
       \item Second bullet point \pause
@@ -242,7 +267,7 @@
 
 
 
-\begin{frame}
+\begin{frame}[t]
    \frametitle{Numbered Lists with Pause}
    \begin{enumerate}
       \item Introduction to  \LaTeX \pause
