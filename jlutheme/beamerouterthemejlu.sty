@@ -1,0 +1,58 @@
+\mode<presentation>
+
+\setbeamercolor{frametitle}{parent=palette primary}
+
+\AtBeginDocument{
+  {
+    \usebeamerfont*{headline}
+
+    \usebeamercolor{normal text}
+    \usebeamercolor{title in head/foot}
+    \usebeamercolor{subsection in head/foot}
+    \usebeamercolor{section in head/foot}
+    \usebeamercolor{frametitle}
+
+    \pgfdeclareverticalshading{beamer@aboveframetitle}{\the\paperwidth}{%
+      color(0ex)=(frametitle.bg);%
+      color(0ex)=(frametitle.bg);%
+      color(0ex)=(subsection in head/foot.bg)
+    }
+
+    \pgfdeclareverticalshading{beamer@belowframetitle}{\the\paperwidth}{%
+      color(0ex)=(normal text.bg);%
+      color(0ex)=(frametitle.bg)
+    }
+  }
+}
+
+\defbeamertemplate*{headline}{jlu}
+{%
+% Box on top of each slide
+    \vspace{0.15cm}
+    \begin{tabularx}{\paperwidth}[t]{lXr}
+      \includegraphics[scale=0.15]{jlu_logo.png}
+        & & \includegraphics[scale=0.32]{jlu-named.png}
+    \end{tabularx}
+    \parbox{\paperwidth}{\vspace{0.7mm}%
+\textcolor{beamer@blendedblue}{\rule{\paperwidth}{0.6pt}}}
+  }
+
+\defbeamertemplate*{footline}{jlu}
+  {%
+    % 全宽顶部分隔线：使用 \paperwidth 自适应页面比例（4:3 / 16:9）
+    \nointerlineskip
+    \hbox to \paperwidth{%
+      \textcolor{beamer@blendedblue}{\rule{\paperwidth}{0.6pt}}%
+      \hfil
+    }
+    \vspace{2pt}
+    % 固定宽度页脚文本，按顺序显示：页码 | 汇报人 | 时间
+    \hbox to \paperwidth{%
+      \hspace*{0.35cm}%
+      \textcolor{beamer@blendedblue}{\slidenomenclature\ \insertframenumber/\inserttotalframenumber\ \textbar\ \leitthema\ \textbar\ \presdatum}%
+      \hfil
+    }%
+  }
+
+\mode
+<all>

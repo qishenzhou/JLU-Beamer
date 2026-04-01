@@ -1,11 +1,11 @@
-\documentclass{beamer}
+\documentclass[aspectratio=169]{beamer}
 \makeatletter
-\def\input@path{{ldvtheme/}}
+\def\input@path{{jlutheme/}}
 \makeatother
-\graphicspath{{ldvtheme/}}
+\graphicspath{{jlutheme/}}
 \mode<presentation>
 {
-  \usetheme{ldv}
+  \usetheme{jlu}
   \setbeamercovered{transparent}
 }
 
@@ -25,7 +25,7 @@
     \hfill
     \begin{minipage}[c][0.70cm][c]{2.00cm}
       \centering
-      \raisebox{0.18cm}{\includegraphics[height=0.50cm]{jlu-named.png}}
+      \raisebox{0.17cm}{\includegraphics[height=0.60cm]{jlu-named.png}}
     \end{minipage}%
     \hspace*{0.18cm}%
   \end{beamercolorbox}%
@@ -43,6 +43,7 @@
 \usepackage{array}
 \usepackage{colortbl}
 \usepackage{tabularx}
+\usepackage{tikz}
 
 % Uncomment me when you need to insert code
 \usepackage{color}
@@ -61,8 +62,9 @@
 
 % Titlepage
 \title{Presentation Title}
-\author{Presenter Name}
+\author{Qishen Zhou}
 \newcommand{\presdatum}{March 2026}
+\date{\presdatum}
 \institute
 {
   School of Transportation\\
@@ -71,14 +73,114 @@
 \subtitle{Subtitle of the Presentation}
 % End Titlepage
 
+% Branded title page (cover only)
+% 说明：色块/竖线宽度用 \jluTitleBand。Logo 与文字以 current page.west 为水平基准；
+% 若用 page.center 再加正的 xshift，会把整块推到右半边甚至出界。
+\newlength{\jluTitleBand}
+\setlength{\jluTitleBand}{0.35\paperwidth}
+% ---------- 以下六项可自行微调（改数字后编译即可）----------
+\newcommand{\jluLogoX}{0.175\paperwidth}% logo 中心水平位置：距页面左缘，约 = 左栏宽的一半
+\newcommand{\jluLogoY}{0pt}% 相对垂直中线：正上移、负下移
+\newcommand{\jluLogoW}{0.23\paperwidth}% logo 图宽；过大易顶到竖线
+\newcommand{\jluTextX}{0.4\paperwidth}% 文字块左缘：须略大于 \jluTitleBand，勿过大以免出右界
+\newcommand{\jluTextY}{0.0\paperheight}% 文字块基线高度：相对垂直中线，正上移
+\newcommand{\jluTextW}{0.55\paperwidth}% 文字块宽度；须满足 \jluTextX+\jluTextW < \paperwidth - 右留白
+\defbeamertemplate*{title page}{jlu-default}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % ---------- 左侧浅蓝色块 ----------
+    \fill[jlucolor-mist] (current page.south west) rectangle ([xshift=\jluTitleBand]current page.north west);
+    % ---------- 主色竖线（与色块右缘对齐）----------
+    \draw[jlucolor-primary, line width=1.2pt] ([xshift=\jluTitleBand]current page.south west) -- ([xshift=\jluTitleBand]current page.north west);
+
+    % ---------- Logo：坐标 = 页面左缘 + (\jluLogoX,\jluLogoY)，垂直参考为页高一半 ----------
+    \node at ([xshift=\jluLogoX,yshift=\jluLogoY]current page.west |- current page.center) {%
+      \includegraphics[width=\jluLogoW]{jlu_logo.png}%
+    };
+
+    % ---------- 标题区：anchor=west 表示 (\jluTextX,\jluTextY) 是文字块「左边缘」----------
+    \node[anchor=west,text width=\jluTextW,align=left] at ([xshift=\jluTextX,yshift=\jluTextY]current page.west |- current page.center) {%
+      {\usebeamerfont{title}\fontsize{28}{34}\selectfont\bfseries\color{jlucolor-primary}\inserttitle\par}
+      \vspace{0.45cm}
+      {\usebeamerfont{subtitle}\fontsize{14}{18}\selectfont\color{jlucolor-ink}\insertsubtitle\par}
+      \vspace{0.35cm}
+      {\color{jlucolor-primary}\rule{0.78\linewidth}{0.7pt}\par}
+      \vspace{0.42cm}
+      {\normalsize\color{jlucolor-ink}\insertauthor\par}
+      \vspace{0.10cm}
+      {\small\color{jlucolor-ink}\insertinstitute\par}
+      \vspace{0.14cm}
+      {\small\color{jlucolor-ink}\insertdate\par}
+    };
+  \end{tikzpicture}%
+}
+
+% ----------------------------------------------------------------
+% 备选封面方案 A：左蓝右白分栏（不覆盖当前默认封面）
+% 启用方法：把下面这行取消注释
+% \setbeamertemplate{title page}[jlu-split-blue]
+% ----------------------------------------------------------------
+\defbeamertemplate*{title page}{jlu-split-blue}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % 左列比例：36% 深蓝底
+    \fill[jlucolor-primary] (current page.south west) rectangle ([xshift=0.36\paperwidth]current page.north west);
+
+    % 中间分隔线：0.8pt 主蓝竖线
+    \draw[jlucolor-primary, line width=0.8pt] ([xshift=0.36\paperwidth]current page.south west) -- ([xshift=0.36\paperwidth]current page.north west);
+
+    % 左列白色 logo（由 jlu_logo.png 转白得到，保留透明通道）
+    \node at ([xshift=0.18\paperwidth,yshift=0.03\paperheight]current page.west |- current page.center) {%
+      \includegraphics[width=0.22\paperwidth]{jlu_logo_white.png}%
+    };
+
+    % 左列底部白色小字
+    \node[anchor=south,text=white,font=\fontsize{9}{11}\selectfont\bfseries]
+      at ([xshift=0.18\paperwidth,yshift=0.07\paperheight]current page.south west)
+      {JILIN UNIVERSITY};
+
+    % 右列信息块：白底 + 主蓝标题 + 细横线 + 作者信息
+    \node[anchor=west,text width=0.54\paperwidth,align=left]
+      at ([xshift=0.40\paperwidth,yshift=0.02\paperheight]current page.west |- current page.center) {%
+        {\usebeamerfont{title}\fontsize{30}{36}\selectfont\bfseries\color{jlucolor-primary}\inserttitle\par}
+        \vspace{0.48cm}
+        {\usebeamerfont{subtitle}\fontsize{14}{18}\selectfont\color{jlucolor-ink}\insertsubtitle\par}
+        \vspace{0.35cm}
+        {\color{jlucolor-primary}\rule{0.78\linewidth}{0.6pt}\par}
+        \vspace{0.42cm}
+        {\normalsize\color{jlucolor-ink}\insertauthor\par}
+        \vspace{0.10cm}
+        {\small\color{jlucolor-ink}\insertinstitute\par}
+        \vspace{0.14cm}
+        {\small\color{jlucolor-ink}\insertdate\par}
+      };
+  \end{tikzpicture}%
+}
+
+% ----------------------------------------------------------------
+% 封面方案总开关（推荐用这个，不再靠注释某一行）
+% false = 原默认封面（左浅蓝 + 右白）
+% true  = 备选封面A（左深蓝 + 白色logo）
+% ----------------------------------------------------------------
+\newif\ifjluSplitBlueTitlePage
+\jluSplitBlueTitlePagefalse
+\jluSplitBlueTitlePagetrue
+
+\ifjluSplitBlueTitlePage
+  \setbeamertemplate{title page}[jlu-split-blue]
+\else
+  \setbeamertemplate{title page}[jlu-default]
+\fi
+
 
 % Slides
 \begin{document}
 
 % 1. Slide: Titlepage
-\begin{frame}
+{
+\setbeamertemplate{navigation symbols}{}
+\begin{frame}[plain]
 	\titlepage
 \end{frame}
+}
 
 % 2. Slide: TOC
 \begin{frame}

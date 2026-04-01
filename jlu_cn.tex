@@ -1,11 +1,11 @@
-\documentclass{beamer}
+\documentclass[aspectratio=169]{beamer}
 \makeatletter
-\def\input@path{{ldvtheme/}}
+\def\input@path{{jlutheme/}}
 \makeatother
-\graphicspath{{ldvtheme/}}
+\graphicspath{{jlutheme/}}
 \mode<presentation>
 {
-  \usetheme{ldv}
+  \usetheme{jlu}
   \setbeamercovered{transparent}
 }
 
@@ -13,33 +13,83 @@
 \ifPDFTeX
    \PackageError{jlu_cn}{请使用 XeLaTeX 进行编译}{请改用命令 `xelatex jlu_cn.tex` 或配置 latexmk 使用 XeLaTeX}
 \fi
-\usepackage{ctex}
+\usepackage[fontset=none]{ctex}
+\usepackage{fontspec}
 
 \newcommand{\slidenomenclature}{页}
-\newcommand{\jluheaderlineoneCN}{吉林大学交通学院}
-\newcommand{\jluheaderlinetwoCN}{Jilin University}
-
-% 页眉布局与 TUM 模板一致：左侧文字信息，右侧校徽
-\setbeamertemplate{headline}{%
-   \vspace{0.25cm}
-   \begin{tabularx}{\paperwidth}[t]{@{}lXr@{}}
-      \parbox[b]{0.68\paperwidth}{%
-         {\color{jlucolor-outline}\bfseries\small \jluheaderlineoneCN}\\[-0.25ex]
-         {\color{jlucolor-outline}\scriptsize \jluheaderlinetwoCN}}
-      & &
-      \hspace{0.2cm}\includegraphics[height=0.9cm]{jlu_logo}
-   \end{tabularx}
-   \parbox{\paperwidth}{\vspace{0.6mm}\color{jlucolor-primary}\rule{\paperwidth}{0.4pt}}
-}
-
-
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{times}
 \usepackage{graphicx}
 \usepackage{fancyvrb}
 \usepackage{array}
 \usepackage{colortbl}
 \usepackage{tabularx}
+\usepackage{tikz}
+
+% 中文科研汇报字体（带回退）与字号层级
+\IfFontExistsTF{PingFang SC}{
+  \setCJKmainfont{PingFang SC}
+  \setCJKsansfont{PingFang SC}
+  \setCJKmonofont{PingFang SC}
+}{
+  \IfFontExistsTF{Source Han Sans SC}{
+    \setCJKmainfont{Source Han Sans SC}
+    \setCJKsansfont{Source Han Sans SC}
+    \setCJKmonofont{Source Han Sans SC}
+  }{
+    \setCJKmainfont{FandolHei-Regular}
+    \setCJKsansfont{FandolHei-Regular}
+    \setCJKmonofont{FandolHei-Regular}
+  }
+}
+\IfFontExistsTF{Times New Roman}{
+  \setmainfont{Times New Roman}
+}{
+  \setmainfont{TeX Gyre Termes}
+}
+
+% 封面蓝底小字专用字体（仅作用于“吉林大学”这一处）
+% 优先偏正式的宋体风格，突出校名题签感
+\IfFontExistsTF{Source Han Serif SC}{
+  \newCJKfontfamily\JLUCoverWordmarkFont{Source Han Serif SC}
+}{
+  \IfFontExistsTF{Songti SC}{
+    \newCJKfontfamily\JLUCoverWordmarkFont{Songti SC}
+  }{
+    \IfFontExistsTF{STSong}{
+      \newCJKfontfamily\JLUCoverWordmarkFont{STSong}
+    }{
+      \newCJKfontfamily\JLUCoverWordmarkFont{FandolSong-Regular}
+    }
+  }
+}
+\setbeamerfont{title}{size=\fontsize{30}{36}}
+\setbeamerfont{subtitle}{size=\fontsize{15}{20}}
+\setbeamerfont{frametitle}{size=\fontsize{16}{22}}
+\setbeamerfont{normal text}{size=\fontsize{12}{18}}
+
+% Remove default headline; logo is embedded in frametitle instead
+\setbeamertemplate{headline}{}
+
+% Frametitle: title left + logo right, with full-width separator line
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.55cm,dp=0.15cm,leftskip=0pt,rightskip=0pt]{frametitle}%
+    \hspace*{0.42cm}%
+    \begin{minipage}[c][0.70cm][c]{\dimexpr\paperwidth-2.60cm\relax}
+      \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\strut\insertframetitle
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c][0.70cm][c]{2.00cm}
+      \centering
+      \raisebox{0.1cm}{\includegraphics[height=0.60cm]{jlu-named.png}}
+    \end{minipage}%
+    \hspace*{0.18cm}%
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.65pt,dp=0pt,leftskip=0pt,rightskip=0pt]{frametitle}%
+    \color{jlucolor-primary}\rule{\paperwidth}{0.65pt}%
+  \end{beamercolorbox}%
+}
 
 % 插入代码时取消注释
 \usepackage{color}
@@ -58,6 +108,7 @@
 \title{汇报标题}
 \author{汇报人姓名}
 \newcommand{\presdatum}{2026年3月}
+\date{\presdatum}
 \institute
 {
   吉林大学\\
@@ -66,14 +117,105 @@
 \subtitle{汇报副标题}
 % 标题页结束
 
+% 封面样式（与英文版一致）
+\newlength{\jluTitleBand}
+\setlength{\jluTitleBand}{0.35\paperwidth}
+\newcommand{\jluLogoX}{0.175\paperwidth}
+\newcommand{\jluLogoY}{0pt}
+\newcommand{\jluLogoW}{0.23\paperwidth}
+\newcommand{\jluTextX}{0.4\paperwidth}
+\newcommand{\jluTextY}{0.0\paperheight}
+\newcommand{\jluTextW}{0.55\paperwidth}
+\defbeamertemplate*{title page}{jlu-default}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[jlucolor-mist] (current page.south west) rectangle ([xshift=\jluTitleBand]current page.north west);
+    \draw[jlucolor-primary, line width=1.2pt] ([xshift=\jluTitleBand]current page.south west) -- ([xshift=\jluTitleBand]current page.north west);
+
+    \node at ([xshift=\jluLogoX,yshift=\jluLogoY]current page.west |- current page.center) {%
+      \includegraphics[width=\jluLogoW]{jlu_logo.png}%
+    };
+
+    \node[anchor=west,text width=\jluTextW,align=left] at ([xshift=\jluTextX,yshift=\jluTextY]current page.west |- current page.center) {%
+      {\usebeamerfont{title}\fontsize{28}{34}\selectfont\bfseries\color{jlucolor-primary}\inserttitle\par}
+      \vspace{0.45cm}
+      {\usebeamerfont{subtitle}\fontsize{14}{18}\selectfont\color{jlucolor-ink}\insertsubtitle\par}
+      \vspace{0.35cm}
+      {\color{jlucolor-primary}\rule{0.78\linewidth}{0.7pt}\par}
+      \vspace{0.42cm}
+      {\normalsize\color{jlucolor-ink}\insertauthor\par}
+      \vspace{0.10cm}
+      {\small\color{jlucolor-ink}\insertinstitute\par}
+      \vspace{0.14cm}
+      {\small\color{jlucolor-ink}\insertdate\par}
+    };
+  \end{tikzpicture}%
+}
+
+% ----------------------------------------------------------------
+% 备选封面方案 A：左蓝右白分栏（不覆盖当前默认封面）
+% ----------------------------------------------------------------
+\defbeamertemplate*{title page}{jlu-split-blue}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % 左列比例：36% 深蓝底
+    \fill[jlucolor-primary] (current page.south west) rectangle ([xshift=0.36\paperwidth]current page.north west);
+
+    % 中间分隔线：0.8pt 主蓝竖线
+    \draw[jlucolor-primary, line width=0.8pt] ([xshift=0.36\paperwidth]current page.south west) -- ([xshift=0.36\paperwidth]current page.north west);
+
+    % 左列白色 logo（由 jlu_logo.png 转白得到，保留透明通道）
+    \node at ([xshift=0.18\paperwidth,yshift=0.03\paperheight]current page.west |- current page.center) {%
+      \includegraphics[width=0.22\paperwidth]{jlu_logo_white.png}%
+    };
+
+    % 左列底部白色小字
+    \node[anchor=south,text=white,font=\JLUCoverWordmarkFont\fontsize{9.5}{11.5}\selectfont]
+      at ([xshift=0.18\paperwidth,yshift=0.07\paperheight]current page.south west)
+      {吉林大学};
+
+    % 右列信息块：白底 + 主蓝标题 + 细横线 + 作者信息
+    \node[anchor=west,text width=0.54\paperwidth,align=left]
+      at ([xshift=0.40\paperwidth,yshift=0.02\paperheight]current page.west |- current page.center) {%
+        {\usebeamerfont{title}\fontsize{30}{36}\selectfont\bfseries\color{jlucolor-primary}\inserttitle\par}
+        \vspace{0.48cm}
+        {\usebeamerfont{subtitle}\fontsize{14}{18}\selectfont\color{jlucolor-ink}\insertsubtitle\par}
+        \vspace{0.35cm}
+        {\color{jlucolor-primary}\rule{0.78\linewidth}{0.6pt}\par}
+        \vspace{0.42cm}
+        {\normalsize\color{jlucolor-ink}\insertauthor\par}
+        \vspace{0.10cm}
+        {\small\color{jlucolor-ink}\insertinstitute\par}
+        \vspace{0.14cm}
+        {\small\color{jlucolor-ink}\insertdate\par}
+      };
+  \end{tikzpicture}%
+}
+
+% ----------------------------------------------------------------
+% 封面方案总开关（推荐用这个，不再靠注释某一行）
+% false = 原默认封面（左浅蓝 + 右白）
+% true  = 备选封面A（左深蓝 + 白色logo）
+% ----------------------------------------------------------------
+\newif\ifjluSplitBlueTitlePage
+\jluSplitBlueTitlePagefalse
+\jluSplitBlueTitlePagetrue
+
+\ifjluSplitBlueTitlePage
+  \setbeamertemplate{title page}[jlu-split-blue]
+\else
+  \setbeamertemplate{title page}[jlu-default]
+\fi
+
 
 % 幻灯片正文
 \begin{document}
 
 % 第1页：标题页
-\begin{frame}
+{
+\setbeamertemplate{navigation symbols}{}
+\begin{frame}[plain]
 	\titlepage
 \end{frame}
+}
 
 % 第2页：目录
 \begin{frame}
